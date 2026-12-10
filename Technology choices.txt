@@ -1,0 +1,3 @@
+Use javascript for the website alongside whatever 
+frameworks you find necessary to make the website pretty.
+Use sqllite for the database so that my database is just a file
