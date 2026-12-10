@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "start": "node server/index.js"
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "test:e2e": "node --test test/e2e/app.e2e.js"
   },
   "repository": {
     "type": "git",
@@ -25,6 +27,7 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
     "express": "^5.3.0"
   }
 }
