@@ -27,3 +27,14 @@ body { background: #f4f6f9; }
 .empty-state i { font-size: 2.5rem; color: #98a2b3; }
 .required-mark { color: #d92d20; }
 .comment-cell { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mic-btn.listening { background: #d92d20; border-color: #d92d20; color: #fff; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .65; } }
+.ai-text { white-space: pre-wrap; line-height: 1.6; }
+.chat-log { min-height: 14rem; max-height: 26rem; overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; }
+.chat-bubble { max-width: 85%; padding: .6rem .9rem; border-radius: 1rem; white-space: pre-wrap; }
+.chat-bubble.user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: .25rem; }
+.chat-bubble.assistant { align-self: flex-start; background: #eef1f6; border-bottom-left-radius: .25rem; }
+.chat-bubble.pending { color: #667085; font-style: italic; }
+.chat-bubble.error { align-self: flex-start; background: #fef3f2; color: #b42318; border: 1px solid #fda29b; }
+.app-nav .nav-link { padding-left: .55rem; padding-right: .55rem; font-size: .93rem; white-space: nowrap; }
+.app-nav .nav-divider { border-left: 1px solid rgba(255,255,255,.25); margin: .4rem .5rem; }

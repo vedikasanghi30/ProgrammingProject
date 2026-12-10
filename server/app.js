@@ -2,9 +2,12 @@ const path = require('node:path');
 const express = require('express');
 const { crudRouter } = require('./crud');
 const entities = require('./entities');
+const { createAi } = require('./ai');
+const { aiRouter } = require('./aiRoutes');
 
 // Builds the Express app around a database handle (tests pass an in-memory one).
-function createApp(db) {
+// `ai` is the language-model client; tests pass a fake one.
+function createApp(db, { ai = createAi() } = {}) {
   const app = express();
   app.use(express.json());
 
@@ -16,6 +19,8 @@ function createApp(db) {
   });
 
   for (const spec of entities) app.use(`/api/${spec.key}`, crudRouter(db, spec));
+
+  app.use('/api/ai', aiRouter(db, ai));
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 

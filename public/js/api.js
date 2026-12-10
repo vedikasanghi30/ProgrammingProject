@@ -26,3 +26,10 @@ export const api = {
   update: (key, id, body) => request('PUT', `/api/${key}/${id}`, body),
   remove: (key, id) => request('DELETE', `/api/${key}/${id}`),
 };
+
+export const ai = {
+  status: () => request('GET', '/api/ai/status'),
+  summary: (customer_id) => request('POST', '/api/ai/summary', { customer_id }),
+  draft: (body) => request('POST', '/api/ai/draft', body),
+  ask: (body) => request('POST', '/api/ai/ask', body),
+};
